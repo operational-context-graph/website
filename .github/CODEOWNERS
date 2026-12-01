@@ -1,13 +1,8 @@
-# SPDX-FileCopyrightText: 2026 SAP SE or an SAP affiliate company and Operational Context Graph contributors
-#
-# SPDX-License-Identifier: Apache-2.0
-# ----
-
 # Default ownership
 * @operational-context-graph/sap-dev
 
 # Repository administration
-/.github/CODEOWNERS @operational-context-graph/repository-admins
+/.github/CODEOWNERS @operational-context-graph/sec-ops
 
 # Continuous integration, releases, and repository automation
 /.github/workflows/ @operational-context-graph/dev-ops
