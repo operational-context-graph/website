@@ -1,7 +1,3 @@
-<!--
-SPDX-FileCopyrightText: 2026 SAP SE or an SAP affiliate company and Operational Context Graph contributors
-SPDX-License-Identifier: Apache-2.0
--->
 <script setup lang="ts">
 import { onMounted, nextTick, watch } from "vue";
 import { useData, useRouter } from "vitepress";
