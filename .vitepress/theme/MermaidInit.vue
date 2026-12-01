@@ -60,7 +60,7 @@ async function renderMermaid() {
   mermaid.initialize(getMermaidConfig());
   document.querySelectorAll<HTMLElement>(".mermaid[data-processed]").forEach((el) => {
     el.removeAttribute("data-processed");
-    el.innerHTML = el.getAttribute("data-source") ?? el.innerHTML;
+    el.textContent = el.getAttribute("data-source") ?? el.textContent;
   });
   mermaid.run({ querySelector: ".mermaid" });
 }
