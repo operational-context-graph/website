@@ -1,13 +1,28 @@
 import { defineConfig } from "vitepress";
-import { withMermaid } from "vitepress-plugin-mermaid";
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
+import type MarkdownIt from "markdown-it";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
+function mermaidFencePlugin(md: MarkdownIt) {
+  const defaultFence = md.renderer.rules.fence?.bind(md.renderer.rules);
+  md.renderer.rules.fence = (tokens, idx, options, env, self) => {
+    const token = tokens[idx];
+    if (token.info.trim() === "mermaid") {
+      return `<pre class="mermaid">${token.content}</pre>`;
+    }
+    return defaultFence
+      ? defaultFence(tokens, idx, options, env, self)
+      : self.renderToken(tokens, idx, options);
+  };
+}
+
 // https://vitepress.dev/reference/site-config
-export default withMermaid(
-  defineConfig({
+export default defineConfig({
+    markdown: {
+      config: (md) => mermaidFencePlugin(md),
+    },
     ignoreDeadLinks: [
       /^\.\/LICENSE$/,
       /^\.\/REUSE\.toml$/,
@@ -118,5 +133,4 @@ export default withMermaid(
         ],
       },
     },
-  }),
-);
+});
