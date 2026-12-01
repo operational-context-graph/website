@@ -21,7 +21,6 @@
   },
   "dependencies": {
     "@lucide/vue": "1.83.0",
-    "mermaid": "12.4.0",
-    "vitepress-plugin-mermaid": "2.0.17"
+    "mermaid": "12.4.0"
   }
 }
