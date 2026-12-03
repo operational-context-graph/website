@@ -82,6 +82,16 @@ export default defineConfig({
       sidebar: {
         "/docs/": [
           {
+            text: "Tutorials",
+            collapsed: false,
+            items: [
+              {
+                text: "Deploy on Kubernetes",
+                link: "/docs/tutorials/deploy-ocg-on-kubernetes",
+              },
+            ],
+          },
+          {
             text: "Introduction",
             collapsed: true,
             link: "/docs/introduction/",
