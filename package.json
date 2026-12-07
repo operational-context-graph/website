@@ -20,7 +20,7 @@
     "preview": "vitepress preview"
   },
   "dependencies": {
-    "@lucide/vue": "1.84.0",
-    "mermaid": "12.4.0"
+    "@lucide/vue": "1.87.0",
+    "mermaid": "12.4.1"
   }
 }
