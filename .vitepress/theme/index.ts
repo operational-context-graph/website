@@ -12,7 +12,7 @@ export default {
     return h(DefaultTheme.Layout, null, {
       "layout-bottom": () => [h(AppFooter), h(GlowEffect)],
       "layout-top": () => h(MermaidInit),
-      "doc-before": () => h(BlogPostMeta),
+      "aside-top": () => h(BlogPostMeta),
     });
   },
 };

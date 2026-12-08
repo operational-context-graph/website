@@ -54,7 +54,17 @@ function formatDate(date: string): string {
       <h2 class="blog-card-title">{{ post.title }}</h2>
       <p class="blog-card-excerpt" v-if="post.excerpt" v-html="post.excerpt" />
       <div class="blog-card-authors" v-if="post.authors.length">
-        <span v-for="author in post.authors" :key="author" class="author">{{ author }}</span>
+        <a
+          v-for="author in post.authors"
+          :key="author.login ?? author.name"
+          :href="author.login ? `https://github.com/${author.login}` : undefined"
+          :class="['author', { 'author-link': !!author.login }]"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img v-if="author.login" class="author-avatar" :src="`https://github.com/${author.login}.png?size=40`" :alt="`${author.name} avatar`" loading="lazy" />
+          <span>{{ author.name }}</span>
+        </a>
       </div>
     </a>
   </div>
@@ -194,8 +204,24 @@ function formatDate(date: string): string {
 }
 
 .author {
-  font-size: 0.8rem;
-  color: var(--vp-c-text-3);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--vp-c-text-2);
+  text-decoration: none;
+}
+
+.author-link:hover span {
+  text-decoration: underline;
+}
+
+.author-avatar {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
 @media (max-width: 640px) {

@@ -80,7 +80,7 @@ function getTagHref(tag: string): string {
           <li v-for="author in authors" :key="author.login ?? author.name" class="author-item">
             <a
               v-if="author.login"
-              class="author-pill"
+              class="author-link"
               :href="`https://github.com/${author.login}`"
               target="_blank"
               rel="noopener noreferrer"
@@ -88,7 +88,7 @@ function getTagHref(tag: string): string {
               <img v-if="author.avatar" class="author-avatar" :src="author.avatar" :alt="`${author.name} avatar`" loading="lazy" />
               <span class="author-name">{{ author.name }}</span>
             </a>
-            <span v-else class="author-pill author-pill-static">
+            <span v-else class="author-static">
               <span class="author-name">{{ author.name }}</span>
             </span>
           </li>
@@ -122,9 +122,9 @@ function getTagHref(tag: string): string {
 }
 
 .meta-date {
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  color: var(--vp-c-text-1);
+  color: var(--vp-c-text-2);
   line-height: 1.2;
 }
 
@@ -156,26 +156,25 @@ function getTagHref(tag: string): string {
   align-items: center;
 }
 
-.author-pill {
+.author-link {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.1rem 0.45rem 0.1rem 0.1rem;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 999px;
-  background: var(--vp-c-bg);
+  gap: 0.4rem;
   text-decoration: none;
   color: var(--vp-c-text-1);
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   font-weight: 500;
 }
 
-.author-pill-static {
-  padding: 0.1rem 0.6rem;
+.author-link:hover .author-name {
+  text-decoration: underline;
 }
 
-.author-pill:hover .author-name {
-  text-decoration: underline;
+.author-static {
+  display: flex;
+  align-items: center;
+  font-size: 0.86rem;
+  color: var(--vp-c-text-1);
 }
 
 .author-avatar {
