@@ -52,11 +52,15 @@ export default createContentLoader("blog/**/*.md", {
             return null;
           })
           .filter((a): a is PostAuthor => Boolean(a?.name));
+        const excerpt = page.frontmatter.excerpt
+          ?? (page.excerpt
+            ? page.excerpt.replace(/<h\d[^>]*>.*?<\/h\d>/gs, "").replace(/<[^>]+>/g, "").trim()
+            : undefined);
         return {
           title: page.frontmatter.title ?? "",
           url: page.url,
           date: page.frontmatter.date ?? "",
-          excerpt: page.excerpt,
+          excerpt,
           tags: page.frontmatter.tags ?? [],
           authors,
         };

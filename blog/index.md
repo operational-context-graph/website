@@ -52,7 +52,7 @@ function formatDate(date: string): string {
         <span v-for="tag in post.tags" :key="tag" class="tag tag-sm">{{ tag }}</span>
       </div>
       <h2 class="blog-card-title">{{ post.title }}</h2>
-      <p class="blog-card-excerpt" v-if="post.excerpt" v-html="post.excerpt" />
+      <p class="blog-card-excerpt" v-if="post.excerpt">{{ post.excerpt }}</p>
       <div class="blog-card-authors" v-if="post.authors.length">
         <a
           v-for="author in post.authors"

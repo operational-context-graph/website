@@ -1,6 +1,7 @@
 ---
 title: "Welcome: Operational Context Graph"
 date: 2026-12-08
+excerpt: "The Operational Context Graph is a central store for inventory, telemetry, and relationships across your infrastructure. The project just published its initial codebase. This blog is where we share progress, updates, and news as the work moves forward."
 authors:
   - name: Stefanie Lanz
     login: stefanielanz
