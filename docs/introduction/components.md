@@ -28,3 +28,7 @@ The semantic network lets consumers answer questions such as: "Which services do
 ## Access
 
 No component accesses the underlying stores directly. All components connect through the OCG's standard API. Access is service-account-based with least-privilege permissions.
+
+## Deploy Operational Context Graph
+
+Ready to run the Operational Context Graph on your own infrastructure? See the [Deploy the Operational Context Graph on Kubernetes](../tutorials/deploy-ocg-on-kubernetes) tutorial.

@@ -136,6 +136,20 @@ export default defineConfig({
         "/blog/": getBlogSidebar(),
         "/docs/": [
           {
+            text: "Tutorials",
+            collapsed: false,
+            items: [
+              {
+                text: "Deploy on Kubernetes",
+                link: "/docs/tutorials/deploy-ocg-on-kubernetes",
+              },
+              {
+                text: "Deploy with ArgoCD or Flux",
+                link: "/docs/tutorials/deploy-ocg-with-argocd-or-flux",
+              },
+            ],
+          },
+          {
             text: "Introduction",
             collapsed: true,
             link: "/docs/introduction/",
