@@ -143,6 +143,10 @@ export default defineConfig({
                 text: "Deploy on Kubernetes",
                 link: "/docs/tutorials/deploy-ocg-on-kubernetes",
               },
+              {
+                text: "Deploy with ArgoCD or Flux",
+                link: "/docs/tutorials/deploy-ocg-with-argocd-or-flux",
+              },
             ],
           },
           {

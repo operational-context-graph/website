@@ -188,3 +188,7 @@ Expected: each service prints `ok`.
 ## What you built
 
 You have the Operational Context Graph running on Kubernetes with the data-ingestion, inventory-store, and telemetry-store services healthy. The Operational Context Graph is ready to receive inventory data and telemetry.
+
+## Next steps
+
+If you manage this deployment through a GitOps CD system such as ArgoCD or Flux, see [Deploy the Operational Context Graph with ArgoCD or Flux](./deploy-ocg-with-argocd-or-flux.md).
