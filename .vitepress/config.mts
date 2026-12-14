@@ -95,6 +95,12 @@ export default defineConfig({
     lastUpdated: true,
     vite: {
       ssr: {
+        // TODO: Remove the vite/esbuild "overrides" in package.json and this
+        // ssr.noExternal workaround once vitepress ships a release that depends
+        // on vite 6. vitepress 1.6.4 pins vite ^5.4.14, so the override forces
+        // vite 6 out of its supported peer range. Track:
+        // https://github.com/vuejs/vitepress/releases
+        //
         // Bundle mermaid instead of externalizing it. Required since the
         // vite 6 override: vite 6 externalizes it during SSR build, which
         // breaks Rollup resolution. See package.json "overrides".
