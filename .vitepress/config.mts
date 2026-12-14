@@ -94,6 +94,12 @@ export default defineConfig({
     description: "Understand the semantics of your infrastructure.",
     lastUpdated: true,
     vite: {
+      ssr: {
+        // Bundle mermaid instead of externalizing it. Required since the
+        // vite 6 override: vite 6 externalizes it during SSR build, which
+        // breaks Rollup resolution. See package.json "overrides".
+        noExternal: ["mermaid"],
+      },
       resolve: {
         alias: [
           {
