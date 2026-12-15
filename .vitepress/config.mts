@@ -128,6 +128,7 @@ export default defineConfig({
       nav: [
         { text: "Home", link: "/" },
         { text: "Documentation", link: "/docs/", activeMatch: "/docs/" },
+        { text: "Contribute", link: "/contribute/", activeMatch: "/contribute/" },
         { text: "Blog", link: "/blog/", activeMatch: "/blog/" },
       ],
 
@@ -146,6 +147,35 @@ export default defineConfig({
 
       sidebar: {
         "/blog/": getBlogSidebar(),
+        "/contribute/": [
+          {
+            text: "How to Contribute",
+            collapsed: false,
+            link: "/contribute/how-to-contribute/",
+            items: [],
+          },
+          {
+            text: "ADRs",
+            collapsed: true,
+            link: "/contribute/adrs/",
+            items: [
+              { text: "ADR-001: Back pressure handling in Data Ingestion", link: "/contribute/adrs/adr-001-back-pressure" },
+              { text: "ADR-002: Data Ingestion protocol design", link: "/contribute/adrs/adr-002-ingestion-protocol" },
+              { text: "ADR-003: Canonical Data Model for Operational Context Graph", link: "/contribute/adrs/adr-003-canonical-data-model" },
+              { text: "ADR-004: Schema Artifacts for Operational Context Graph", link: "/contribute/adrs/adr-004-schema-artifacts" },
+              { text: "ADR-005: Source Mappings", link: "/contribute/adrs/adr-005-source-mappings" },
+              { text: "ADR-006: Source Mapping Resolution", link: "/contribute/adrs/adr-006-source-mapping-resolution" },
+              { text: "ADR-007: Storage for the Inventory Store", link: "/contribute/adrs/adr-007-inventory-store-storage" },
+              { text: "ADR-008: Time-Series Database for the Telemetry Store", link: "/contribute/adrs/adr-008-telemetry-store-database" },
+            ],
+          },
+          {
+            text: "Implementation Details",
+            collapsed: true,
+            link: "/contribute/implementation-details/",
+            items: [],
+          },
+        ],
         "/docs/": [
           {
             text: "Introduction",
