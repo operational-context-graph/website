@@ -146,6 +146,26 @@ export default defineConfig({
 
       sidebar: {
         "/blog/": getBlogSidebar(),
+        "/contribute/": [
+          {
+            text: "How to Contribute",
+            link: "/contribute/how-to-contribute/",
+          },
+          {
+            text: "Implementation Details",
+            collapsed: true,
+            link: "/contribute/implementation-details/",
+            items: [],
+          },
+          {
+            text: "Architecture Decision Records",
+            collapsed: true,
+            link: "/contribute/adrs/",
+            items: [
+              { text: "ADR-003: Storage for the Inventory Store", link: "/contribute/adrs/adr-003-inventory-store-storage" },
+            ],
+          },
+        ],
         "/docs/": [
           {
             text: "Introduction",
