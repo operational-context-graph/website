@@ -128,6 +128,7 @@ export default defineConfig({
       nav: [
         { text: "Home", link: "/" },
         { text: "Documentation", link: "/docs/", activeMatch: "/docs/" },
+        { text: "Contribute", link: "/contribute/", activeMatch: "/contribute/" },
         { text: "Blog", link: "/blog/", activeMatch: "/blog/" },
       ],
 
@@ -146,6 +147,24 @@ export default defineConfig({
 
       sidebar: {
         "/blog/": getBlogSidebar(),
+        "/contribute/": [
+          {
+            text: "How to Contribute",
+            link: "/contribute/how-to-contribute/",
+          },
+          {
+            text: "Implementation Details",
+            collapsed: true,
+            link: "/contribute/implementation-details/",
+            items: [],
+          },
+          {
+            text: "Architecture Decision Records",
+            collapsed: true,
+            link: "/contribute/adrs/",
+            items: [],
+          },
+        ],
         "/docs/": [
           {
             text: "Introduction",
