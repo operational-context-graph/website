@@ -78,17 +78,8 @@ function getTagHref(tag: string): string {
         <span class="meta-by">By</span>
         <ul class="author-list">
           <li v-for="author in authors" :key="author.login ?? author.name" class="author-item">
-            <a
-              v-if="author.login"
-              class="author-link"
-              :href="`https://github.com/${author.login}`"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span class="author-static">
               <img v-if="author.avatar" class="author-avatar" :src="author.avatar" :alt="`${author.name} avatar`" loading="lazy" />
-              <span class="author-name">{{ author.name }}</span>
-            </a>
-            <span v-else class="author-static">
               <span class="author-name">{{ author.name }}</span>
             </span>
           </li>
