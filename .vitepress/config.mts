@@ -146,6 +146,26 @@ export default defineConfig({
 
       sidebar: {
         "/blog/": getBlogSidebar(),
+        "/contribute/": [
+          {
+            text: "How to Contribute",
+            link: "/contribute/how-to-contribute/",
+          },
+          {
+            text: "Implementation Details",
+            collapsed: true,
+            link: "/contribute/implementation-details/",
+            items: [],
+          },
+          {
+            text: "Architecture Decision Records",
+            collapsed: true,
+            link: "/contribute/adrs/",
+            items: [
+              { text: "ADR-001: Back pressure handling in Data Ingestion", link: "/contribute/adrs/adr-001-back-pressure" },
+            ],
+          },
+        ],
         "/docs/": [
           {
             text: "Introduction",
