@@ -146,6 +146,26 @@ export default defineConfig({
 
       sidebar: {
         "/blog/": getBlogSidebar(),
+        "/contribute/": [
+          {
+            text: "How to Contribute",
+            link: "/contribute/how-to-contribute/",
+          },
+          {
+            text: "Implementation Details",
+            collapsed: true,
+            link: "/contribute/implementation-details/",
+            items: [],
+          },
+          {
+            text: "Architecture Decision Records",
+            collapsed: true,
+            link: "/contribute/adrs/",
+            items: [
+              { text: "ADR-002: Data Ingestion protocol design", link: "/contribute/adrs/adr-002-ingestion-protocol" },
+            ],
+          },
+        ],
         "/docs/": [
           {
             text: "Introduction",
