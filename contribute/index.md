@@ -6,14 +6,14 @@ title: Contribute
 
 This section is for contributors and architects working on the Operational Context Graph (OCG) framework.
 
-The section covers participation, design decisions, and component architecture.
+The section covers participation, design decisions, and integration with or extension of the framework.
 
 ## Contents
 
 | Section | What you find here |
 |---|---|
 | [How to Contribute](./how-to-contribute/) | Contributing code, raising issues, code style, PR process, and the code of conduct |
-| [Implementation Details](./implementation-details/) | Store internals and framework architecture for contributors building on or extending OCG |
+| [Integration and Extensions](./integration-and-extensions/) | How to integrate with and extend OCG at a low level |
 | [Architecture Decision Records](./adrs/) | Architecture Decision Records: the decisions that shaped the framework and their rationale |
 
 ## Audience

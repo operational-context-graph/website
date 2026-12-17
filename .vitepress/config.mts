@@ -153,9 +153,9 @@ export default defineConfig({
             link: "/contribute/how-to-contribute/",
           },
           {
-            text: "Implementation Details",
+            text: "Integration and Extensions",
             collapsed: true,
-            link: "/contribute/implementation-details/",
+            link: "/contribute/integration-and-extensions/",
             items: [],
           },
           {
