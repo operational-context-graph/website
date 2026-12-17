@@ -54,17 +54,14 @@ function formatDate(date: string): string {
       <h2 class="blog-card-title">{{ post.title }}</h2>
       <p class="blog-card-excerpt" v-if="post.excerpt">{{ post.excerpt }}</p>
       <div class="blog-card-authors" v-if="post.authors.length">
-        <a
+        <span
           v-for="author in post.authors"
           :key="author.login ?? author.name"
-          :href="author.login ? `https://github.com/${author.login}` : undefined"
-          :class="['author', { 'author-link': !!author.login }]"
-          target="_blank"
-          rel="noopener noreferrer"
+          class="author"
         >
           <img v-if="author.login" class="author-avatar" :src="`https://github.com/${author.login}.png?size=40`" :alt="`${author.name} avatar`" loading="lazy" />
           <span>{{ author.name }}</span>
-        </a>
+        </span>
       </div>
     </a>
   </div>
