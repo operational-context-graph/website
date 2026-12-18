@@ -56,11 +56,11 @@ function formatDate(date: string): string {
       <div class="blog-card-authors" v-if="post.authors.length">
         <span
           v-for="author in post.authors"
-          :key="author.login ?? author.name"
+          :key="author.login"
           class="author"
         >
-          <img v-if="author.login" class="author-avatar" :src="`https://github.com/${author.login}.png?size=40`" :alt="`${author.name} avatar`" loading="lazy" />
-          <span>{{ author.name }}</span>
+          <img v-if="author.login" class="author-avatar" :src="`https://github.com/${author.login}.png?size=40`" :alt="`${author.login} avatar`" loading="lazy" />
+          <span>{{ author.login }}</span>
         </span>
       </div>
     </a>
