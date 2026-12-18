@@ -245,7 +245,9 @@ Both publishing jobs run the same five stages:
 4. **Verify target**: verify the signature of the copy in the target, through a reference pinned to the signed digest.
 5. **Verify content**: download every resource from the target and discard it. `ocm verify` checks only the descriptor signature and passes when blobs are missing, so only a download proves that the push is complete.
 
-A re-run that builds the bundle again gets a new signed descriptor, because the creation time is signed. The publish then refuses to overwrite the existing version. To recover, delete that version in the registry and re-run the publish job.
+CI builds and signs the bundle in one job and publishes it in another. The build job holds the signing key but cannot write packages. The publish job writes packages but cannot read the key. The publish job verifies the signature before it transfers anything.
+
+The build job uploads the signed CTF as an artifact. Re-running only the failed jobs publishes the same CTF, so an interrupted publish can finish without a manual step. Re-running all jobs rebuilds the bundle. The creation time is signed, so the new descriptor differs, and the publish refuses to overwrite the existing version. To recover, delete that version in the registry first.
 
 ## Testing
 
