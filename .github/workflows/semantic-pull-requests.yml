@@ -47,6 +47,8 @@ jobs:
             security
             deployment
             architecture
+            blog
+            contributors
             github
           requireScope: false
 
