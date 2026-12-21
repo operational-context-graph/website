@@ -3,8 +3,7 @@ import { computed } from "vue";
 import { useData, useRoute, withBase } from "vitepress";
 
 interface BlogAuthor {
-  name: string;
-  login?: string;
+  login: string;
   avatar?: string;
 }
 
@@ -36,19 +35,14 @@ const authors = computed<BlogAuthor[]>(() => {
   const list = Array.isArray(raw) ? raw : [raw];
   return list
     .map((a: unknown) => {
-      if (typeof a === "string") return { name: a };
       if (a && typeof a === "object") {
         const o = a as Record<string, unknown>;
         const login = typeof o.login === "string" ? o.login : undefined;
-        return {
-          name: typeof o.name === "string" ? o.name : login ?? "",
-          login,
-          avatar: login ? `https://github.com/${login}.png?size=40` : undefined,
-        };
+        return login ? { login, avatar: `https://github.com/${login}.png?size=40` } : null;
       }
       return null;
     })
-    .filter((a): a is BlogAuthor => Boolean(a?.name));
+    .filter((a): a is BlogAuthor => a !== null);
 });
 
 const tags = computed<string[]>(() => {
@@ -77,10 +71,10 @@ function getTagHref(tag: string): string {
       <div v-if="authors.length" class="meta-authors">
         <span class="meta-by">By</span>
         <ul class="author-list">
-          <li v-for="author in authors" :key="author.login ?? author.name" class="author-item">
+          <li v-for="author in authors" :key="author.login" class="author-item">
             <span class="author-static">
-              <img v-if="author.avatar" class="author-avatar" :src="author.avatar" :alt="`${author.name} avatar`" loading="lazy" />
-              <span class="author-name">{{ author.name }}</span>
+              <img v-if="author.avatar" class="author-avatar" :src="author.avatar" :alt="`${author.login} avatar`" loading="lazy" />
+              <span class="author-login">{{ author.login }}</span>
             </span>
           </li>
         </ul>
@@ -157,7 +151,7 @@ function getTagHref(tag: string): string {
   font-weight: 500;
 }
 
-.author-link:hover .author-name {
+.author-link:hover .author-login {
   text-decoration: underline;
 }
 
@@ -177,7 +171,7 @@ function getTagHref(tag: string): string {
   flex-shrink: 0;
 }
 
-.author-name {
+.author-login {
   line-height: 1;
   white-space: nowrap;
 }

@@ -1,8 +1,7 @@
 import { createContentLoader } from "vitepress";
 
 export interface PostAuthor {
-  name: string;
-  login?: string;
+  login: string;
 }
 
 export interface Post {
@@ -43,15 +42,15 @@ export default createContentLoader("blog/**/*.md", {
         const list = Array.isArray(raw) ? raw : [raw];
         const authors: PostAuthor[] = list
           .map((a: unknown) => {
-            if (typeof a === "string") return { name: a };
+            if (typeof a === "string") return null;
             if (a && typeof a === "object") {
               const o = a as Record<string, unknown>;
               const login = typeof o.login === "string" ? o.login : undefined;
-              return { name: typeof o.name === "string" ? o.name : login ?? "", login };
+              return login ? { login } : null;
             }
             return null;
           })
-          .filter((a): a is PostAuthor => Boolean(a?.name));
+          .filter((a): a is PostAuthor => a !== null);
         const excerpt = page.frontmatter.excerpt
           ?? (page.excerpt
             ? page.excerpt.replace(/<h\d[^>]*>.*?<\/h\d>/gs, "").replace(/<[^>]+>/g, "").trim()
