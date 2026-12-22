@@ -6,6 +6,16 @@
 
 This Repository contains the Operational Context Graph Website and Documentation. This website is built using [VitePress](https://vitepress.dev/, a modern static website generator.
 
+## Documentation Structure
+
+This website uses two top-level sections.
+
+**Documentation** targets consumers of the framework. It provides guides on how to deploy or extend the framework. Keep content at a higher abstraction level and avoid implementation details.
+
+**Contribute** targets potential contributors. It covers how to contribute, technical implementation details, technology choices and reasoning, and all Architecture Decision Records (ADRs). This includes both platform-level and component-level ADRs.
+
+Implementation documentation belongs close to the code. Add it to the repository where the feature is implemented, not to this website.
+
 ## Requirements and Setup
 
 _Insert a short description what is required to get your project running..._
