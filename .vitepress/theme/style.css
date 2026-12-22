@@ -61,3 +61,7 @@
 .vp-doc .mermaid {
   overflow-x: auto;
 }
+
+.VPSidebarItem.level-0.is-link > .item {
+  padding-bottom: 4px;
+}
