@@ -20,11 +20,11 @@
     "preview": "vitepress preview"
   },
   "dependencies": {
-    "@lucide/vue": "1.90.0",
+    "@lucide/vue": "1.96.0",
     "mermaid": "13.0.0"
   },
   "overrides": {
     "vite": "6.4.6",
-    "esbuild": "0.25.12"
+    "esbuild": "0.28.2"
   }
 }
