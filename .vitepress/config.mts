@@ -182,6 +182,10 @@ export default defineConfig({
                 ],
               },
               {
+                text: "Schema Registry",
+                link: "/docs/architecture/schema-registry/",
+              },
+              {
                 text: "Inventory Connector",
                 link: "/docs/architecture/inventory-connector",
               },
