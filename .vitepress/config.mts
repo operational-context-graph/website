@@ -128,6 +128,7 @@ export default defineConfig({
       nav: [
         { text: "Home", link: "/" },
         { text: "Documentation", link: "/docs/", activeMatch: "/docs/" },
+        { text: "Contribute", link: "/contribute/", activeMatch: "/contribute/" },
         { text: "Blog", link: "/blog/", activeMatch: "/blog/" },
       ],
 
@@ -146,6 +147,16 @@ export default defineConfig({
 
       sidebar: {
         "/blog/": getBlogSidebar(),
+        "/contribute/": [
+          {
+            text: "Guidelines",
+            link: "/contribute/guidelines",
+            collapsed: true,
+            items: [
+              { text: "Technology Selection", link: "/contribute/guidelines/technology-selection-guidelines" }
+            ]
+          }
+        ],
         "/docs/": [
           {
             text: "Introduction",

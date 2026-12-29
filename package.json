@@ -26,5 +26,9 @@
   "overrides": {
     "vite": "6.4.6",
     "esbuild": "0.25.12"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "fsevents": true
   }
 }
